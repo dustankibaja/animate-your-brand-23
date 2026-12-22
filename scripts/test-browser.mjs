@@ -6,6 +6,7 @@ import {mkdir,readFile} from 'node:fs/promises';
 const port=4173,base='http://127.0.0.1:'+port;
 const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory','dist'],{stdio:'ignore'});
 let browser;
+const issues=[];
 try{
  for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({headless:true});
@@ -14,7 +15,7 @@ try{
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).concat('/404.html');
  for(const [label,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}],['small-mobile',{width:320,height:720}]]){
   const context=await browser.newContext({viewport});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  for(const url of urls){const response=await page.goto(base+url);assert.equal(response.status(),200,url);await page.locator('h1').waitFor();assert.equal(await page.locator('h1').count(),1,url);const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);assert(!overflow,label+' overflow '+url);if(label==='desktop'){const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();const severe=a.violations.filter(v=>['critical','serious'].includes(v.impact));assert.deepEqual(severe.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],url+' accessibility violations');}}
+  for(const url of urls){const response=await page.goto(base+url);assert.equal(response.status(),200,url);await page.locator('h1').waitFor();assert.equal(await page.locator('h1').count(),1,url);const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);if(overflow)issues.push({label,url,problem:'overflow'});if(label==='desktop'){const a=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();const severe=a.violations.filter(v=>['critical','serious'].includes(v.impact));for(const v of severe){const issue={url,id:v.id,nodes:v.nodes.map(n=>n.target)};console.error(issue);issues.push(issue)}}}
   await page.goto(base+'/')
   if(label!=='desktop'){
    const menu=page.getByRole('button',{name:'Open menu'})
@@ -63,5 +64,6 @@ try{
  assert(await nojs.getByRole('link',{name:'WhatsApp'}).isVisible())
  assert(await nojs.locator('main a[href="mailto:info@kbsoftwares.site"]').isVisible())
  await nojs.close()
+ assert.deepEqual(issues,[],'All routes must pass accessibility and width checks');
  console.log('Passed responsive pages, navigation, accessibility checks and intercepted lead submission.')
 }finally{await browser?.close();server.kill()}

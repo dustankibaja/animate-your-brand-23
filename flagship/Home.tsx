@@ -347,7 +347,7 @@ function Journal(){
  <div className="journalcopy"><h2>Our insights<span>.</span></h2><p>Ideas from the studio on building products, reaching people and growing a business.</p>
  <PanelList label="All insights" title="Our insights">{guides.map((g,i)=><a key={g.slug} href={'/insights/'+g.slug}><i className="thumb" style={journalImage(i)}/>{g.title}<Plus size={18}/></a>)}</PanelList>
  </div><div className="panels">
- {guides.map((g,i)=><a key={g.slug} className={'tile tile'+i} href={'/insights/'+g.slug} aria-label={topics[i]+' — '+g.title}><div className="thumb" style={journalImage(i)}/><span>{topics[i]}</span><strong>{g.title}</strong></a>)}</div>
+ {guides.map((g,i)=><a key={g.slug} className={'tile tile'+i} href={'/insights/'+g.slug}><div className="thumb" style={journalImage(i)}/><span>{topics[i]}</span>{' '}<strong>{g.title}</strong></a>)}</div>
  </div></section>
 }
 export function HomeBody(){

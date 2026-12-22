@@ -276,7 +276,7 @@ body:has(.homepage) footer.ending :is(a,button:not(.write)):hover{color:#00786a;
  .panels{position:relative;display:grid;width:100%;grid-template-columns:1fr 1fr;gap:28px 15px}
  .tile{position:relative;inset:auto!important;width:100%;transform:rotate(calc(var(--turn)*.65)) translateY(calc(var(--drift) * var(--speed) * .15))}
  .tile span{font-size:.76rem}
- .tile strong{display:none}
+ .tile strong{inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
  .tile:is(:hover,:focus-visible) span{opacity:1}
  .invitation{padding:94px 6vw}
  .invitation h2{font-size:9.6vw}
