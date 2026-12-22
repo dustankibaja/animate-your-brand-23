@@ -27,7 +27,10 @@ header.floating,header.floating.glass,header.floating.open{inset:var(--header-to
 .filaments{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.05);transform-origin:80% 55%}
 .introcopy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;justify-content:safe center;gap:clamp(32px,6.5svh,105px);padding:var(--clear) var(--edge) max(76px,8svh);transform-origin:33% 50%;pointer-events:none}
 .introcopy a,.introcopy button{pointer-events:auto}
-.introtext,.pitch{animation:enter .85s cubic-bezier(.17,1,.3,1) both}
+@keyframes readable-enter{from{translate:0 25px}to{translate:0 0}}
+.introtext,.pitch{animation:readable-enter .85s cubic-bezier(.17,1,.3,1) both}
+.demo.arrive{animation-name:readable-enter}
+.profilebody p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
 .special,.explore,.tracker,.which{display:flex;align-items:center;font:400 clamp(.76rem,.95vw,1rem)/1.2 Mono,monospace}
 .special{text-transform:uppercase;color:#cfe3e7;gap:.85em;letter-spacing:.086em;margin-bottom:clamp(21px,3svh,44px)}
 .special b{width:.27em;height:.27em;border-radius:50%;background:#57e4ce}
