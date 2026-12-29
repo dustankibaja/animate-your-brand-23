@@ -1,11 +1,65 @@
-import {Shell,Start} from '../Shell'
+import {ArrowUpRight} from 'lucide-react'
+import {Shell,Start,Mark} from '../Shell'
+import {ProjectArt} from '../Work'
 import {projects,services,processSteps,email} from '../content'
 import Print from './Print'
-export const metadata={title:'Company profile'}
-export default function Profile(){return <Shell><div className="wrap detail profile"><span className="tag">Company profile</span>
-<h1>KB Softwares<em>.</em></h1><p className="lead">Software design and engineering · Dar es Salaam, Tanzania</p>
-<div className="linebar"><Print/><Start/></div>
-<div className="profilebody"><section><h3>Company</h3><p>Founded by Dustan Kibaja, KB Softwares builds custom software, websites and mobile applications. Our creative work covers product design, branding, motion and social media.</p><a href={'mailto:'+email}>{email}</a></section>
-<section><h3>Selected experience</h3>{projects.map(p=><p key={p.slug}><a href={'/work/'+p.slug}>{p.name}</a> · {p.role}<br/>{p.summary}</p>)}</section>
-<section><h3>Capabilities</h3>{services.map(s=><p key={s.slug}><a href={'/services/'+s.slug}>{s.title}</a> · {s.summary}</p>)}</section>
-<section><h3>Delivery & ownership</h3>{processSteps.map(([h,,output])=><p key={h}><b>{h}</b> · {output}</p>)}</section></div></div></Shell>}
+
+export const metadata = {title:'Company profile'}
+
+export default function Profile() {
+  return <Shell><article className="folio folio-profile">
+    <div className="folio-width">
+      <div className="folio-index"><span>Company profile</span><span>Dar es Salaam, Tanzania</span></div>
+      <div className="folio-hero">
+        <div className="folio-intro">
+          <span className="folio-label">Software design and engineering</span>
+          <h1>KB <em>Softwares</em></h1>
+          <p>Founded by Dustan Kibaja, KB Softwares builds custom software, websites and mobile applications. Our creative work covers product design, branding, motion and social media.</p>
+          <a className="folio-textlink" href={'mailto:'+email}>{email}<ArrowUpRight size={18} aria-hidden="true"/></a>
+          <div className="folio-actions">
+            <Start style="folio-action">Start a project<ArrowUpRight size={19} aria-hidden="true"/></Start>
+            <Print/>
+          </div>
+        </div>
+        <div className="folio-mark" aria-hidden="true"><Mark/></div>
+      </div>
+    </div>
+    <div className="folio-paper">
+      <div className="folio-width">
+        <section className="folio-experience">
+          <h2>Selected <em>experience</em></h2>
+          <div className="folio-trio">{projects.map(p=>
+            <a key={p.slug} href={'/work/'+p.slug}>
+              <div className="folio-frame" aria-hidden="true"><ProjectArt name={p.slug}/></div>
+              <h3>{p.name}<ArrowUpRight size={22} aria-hidden="true"/></h3>
+              <p className="folio-credit">{p.role}</p>
+              <p>{p.summary}</p>
+            </a>)}
+          </div>
+        </section>
+        <section className="folio-capabilities">
+          <h2>Capabilities</h2>
+          <div>{services.map(s=>
+            <a key={s.slug} href={'/services/'+s.slug}>
+              <h3>{s.title}<ArrowUpRight size={19} aria-hidden="true"/></h3>
+              <p>{s.summary}</p>
+            </a>)}
+          </div>
+        </section>
+      </div>
+    </div>
+    <section className="folio-width folio-spread folio-delivery">
+      <div className="folio-aside">
+        <span className="folio-label">Working with us</span>
+        <h2>Delivery &amp; <em>ownership</em></h2>
+        <Start style="folio-textlink">Discuss your project<ArrowUpRight size={18} aria-hidden="true"/></Start>
+      </div>
+      <div className="folio-notes">{processSteps.map(([head,description,output],i)=>
+        <section key={head}>
+          <span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+          <div><h3>{head}</h3><p>{description}</p><p className="folio-output">{output}</p></div>
+        </section>)}
+      </div>
+    </section>
+  </article></Shell>
+}

@@ -1,34 +1,124 @@
+import {ArrowLeft,ArrowDown,ArrowUpRight} from 'lucide-react'
 import {Shell,Start} from './Shell'
 import {Demo,ProjectArt} from './Work'
-import {projects,services,guides} from './content'
-type Params={section:string,slug:string}
-function find(section:string,slug:string){
- const project=section==='work'?projects.find(p=>p.slug===slug):undefined
- const service=section==='services'?services.find(s=>s.slug===slug):undefined
- const guide=section==='insights'?guides.find(g=>g.slug===slug):undefined
- if(!project&&!service&&!guide)throw new Error('Unknown route')
- const title=project?.name||service?.title||guide?.title
- return {project,service,guide,title,description:(project||service||guide)?.summary}
+import {projects,services,guides,serviceCards,topics} from './content'
+
+type Params = {section:string, slug:string}
+type Project = typeof projects[number]
+const number = (n:number) => String(n).padStart(2,'0')
+
+// Crop the same image sheets used by the service deck and the journal.
+function Artwork({section, index}:{section:string, index:number}) {
+  if (section==='services' && index===0) return <div className="folio-code" aria-hidden="true"/>
+  const isGuide = section==='insights'
+  const cell = isGuide ? index : index-1
+  const cols = isGuide ? 2 : 3
+  const x = .5 + (cell%cols) * 99/(cols-1)
+  const y = .5 + Math.floor(cell/cols)*49.5
+  return <div className={isGuide?'folio-picture':'folio-symbol'} aria-hidden="true"
+    style={{backgroundPosition:x+'% '+y+'%'}}/>
 }
-export default function Detail({section,slug}:Params){
- const {project,service,guide,title}=find(section,slug)
- const related=projects.find(p=>p.slug===service?.work)
- return <Shell><article className="wrap detail">
- <a className="tag" href={'/#'+section}>All {section}</a>
- <h1>{title}<em>.</em></h1><p className="lead">{project?.role||service?.summary||guide?.summary}</p>
- {service&&<Start service={service.title}/>}
- {project&&project.slug!=='winger'&&<ProjectArt name={slug}/>}
- {project?.slug==='winger'&&<Demo compact/>}
- <div className="split detail-columns"><div className="heading">
- {project&&<h2>{project.headline}</h2>}
- {service&&<><h2>{service.question}</h2><p>{service.intro}</p></>}
- {guide&&<h2>Planning notes</h2>}
- </div>
- <div className="prose">{(service?.steps||project?.body||guide?.body)?.map(([head,para])=><section key={head}><h3>{head}</h3><p>{para}</p></section>)}
- {slug==='albastini'&&<a className="outline" href="https://albastnicardgame.vercel.app/" target="_blank" rel="noreferrer">Visit Albastini</a>}
- {related&&<a className="read" href={'/work/'+related.slug}>Explore the {related.name} project</a>}</div></div>
- {slug==='albastini'&&<div className="albagallery"><img src="/albastini.jpg" alt="The Albastini community playing together"/><img src="/game.png" alt="Original Albastini mobile game home screen"/></div>}
- {slug==='gemineye'&&<div className="filmgrid"><video controls playsInline preload="none" src="/gemineye.mp4" poster="/intro.webp" aria-label="Gemineye motion preview"/><img src="/cards.webp" alt="Conversation cards storyboard"/><img src="/quiz.webp" alt="Compatibility quiz storyboard"/></div>}
- <div className="linebar more">{(project?projects:service?services:guides).filter(a=>a.slug!==slug).map(a=><a key={a.slug} href={'/'+section+'/'+a.slug}>{'name' in a?a.name:a.title}</a>)}</div>
- </article></Shell>
+
+function ProjectLink({item, featured=false}:{item:Project, featured?:boolean}) {
+  return <a href={'/work/'+item.slug} className={'folio-project'+(featured?' folio-featured':'')}>
+    <div className="folio-frame" aria-hidden="true"><ProjectArt name={item.slug}/></div>
+    <div>
+      <span className="folio-label">{featured?'Related project':item.tag}</span>
+      <h3>{item.name}<ArrowUpRight aria-hidden="true"/></h3>
+      {featured && <p>{item.summary}</p>}
+    </div>
+  </a>
+}
+
+function CompanionLinks({section,slug}:Params) {
+  const work = section==='work'
+  const reading = section==='insights'
+  const items = reading ? guides : services
+  return <section className="folio-shelf folio-width" aria-labelledby="more-title">
+    <h2 id="more-title">More <em>{work?'projects':section}</em></h2>
+    {work
+      ? <div className="folio-pair">{projects.filter(p=>p.slug!==slug).map(p=><ProjectLink key={p.slug} item={p}/>)}</div>
+      : <div className={'folio-list'+(reading?' folio-reading':'')}>
+          {items.map((item,i)=>item.slug!==slug && <a key={item.slug} href={'/'+section+'/'+item.slug}>
+            <Artwork section={section} index={i}/>
+            <span>{item.title}</span>
+            <ArrowUpRight size={19} aria-hidden="true"/>
+          </a>)}
+        </div>}
+  </section>
+}
+
+function ProjectMedia({slug}:{slug:string}) {
+  if (slug==='winger') return <div id="preview" className="folio-preview"><Demo compact/></div>
+  if (slug==='albastini') return <figure className="folio-album">
+    <img loading="lazy" src="/albastini.jpg" width="1280" height="853" alt="The Albastini community playing together"/>
+    <img loading="lazy" src="/game.png" width="540" height="1170" alt="Original Albastini mobile game home screen"/>
+    <figcaption>Albastini in play, at the table and on mobile.</figcaption>
+  </figure>
+  if (slug==='gemineye') return <figure id="preview" className="folio-film">
+    <video controls playsInline preload="none" width="1080" height="1920" src="/gemineye.mp4" poster="/intro.webp" aria-label="Gemineye motion preview"/>
+    <img loading="lazy" src="/cards.webp" width="1080" height="1920" alt="Conversation cards storyboard"/>
+    <img loading="lazy" src="/quiz.webp" width="1080" height="1920" alt="Compatibility quiz storyboard"/>
+    <figcaption>Gemineye opening sequence and storyboard frames. Work in progress.</figcaption>
+  </figure>
+  return null
+}
+
+export default function Detail({section,slug}:Params) {
+  const project = section==='work' ? projects.find(p=>p.slug===slug) : undefined
+  const service = section==='services' ? services.find(s=>s.slug===slug) : undefined
+  const guide = section==='insights' ? guides.find(g=>g.slug===slug) : undefined
+  const item = project || service || guide
+  if (!item) throw new Error('Unknown route')
+
+  const siblings = project ? projects : service ? services : guides
+  const index = siblings.findIndex(s=>s.slug===slug)
+  const category = project?.tag || (service ? serviceCards[index][0] : topics[index])
+  const title = 'name' in item ? item.name : item.title
+  const split = title.lastIndexOf(' ')
+  const notes = 'steps' in item ? item.steps : item.body
+  const related = projects.find(p=>p.slug===service?.work)
+
+  return <Shell><article className={'folio folio-'+section}>
+    <div className="folio-width">
+      <div className="folio-index">
+        <a href={'/'+section+'/'}><ArrowLeft size={18} aria-hidden="true"/>All {project?'projects':section}</a>
+        <span aria-hidden="true">{number(index+1)} <i>/</i> {number(siblings.length)}</span>
+      </div>
+      <div className="folio-hero">
+        <div className="folio-intro">
+          <span className="folio-label">{category}</span>
+          <h1>{split<0 ? <>{title}<span>.</span></> : <>{title.slice(0,split)} <em>{title.slice(split+1)}</em></>}</h1>
+          <p>{item.summary}</p>
+          {project && <p className="folio-role">{project.role}</p>}
+          {service && <Start style="folio-action" service={service.title}>Start a project<ArrowUpRight size={19} aria-hidden="true"/></Start>}
+          {project && (slug==='albastini'
+            ? <a href="https://albastnicardgame.vercel.app/" target="_blank" rel="noreferrer" className="folio-action">Visit Albastini<ArrowUpRight size={19} aria-hidden="true"/></a>
+            : <a className="folio-action" href="#preview">{slug==='winger'?'Try the order flow':'Watch the preview'}<ArrowDown size={18} aria-hidden="true"/></a>)}
+        </div>
+        <div className="folio-cover">{project ? <ProjectArt name={slug}/> : <Artwork section={section} index={index}/>}</div>
+      </div>
+    </div>
+    <div className="folio-paper">
+      <div className="folio-width">
+        <div className="folio-spread">
+          <div className="folio-aside">
+            <span className="folio-label">{service?'Our approach':project?'The project':'KB Softwares'}</span>
+            <h2>{project?.headline || service?.question || <>Planning <em>notes</em></>}</h2>
+            {service && <p>{service.intro}</p>}
+            {!service && <Start style="folio-textlink">{project?'Discuss a similar project':'Talk to our team'}<ArrowUpRight size={18} aria-hidden="true"/></Start>}
+          </div>
+          <div className="folio-notes">{notes.map(([head,para],i)=>
+            <section key={head}>
+              <span aria-hidden="true">{number(i+1)}</span>
+              <div><h3>{head}</h3><p>{para}</p></div>
+            </section>)}
+          </div>
+        </div>
+        {related && <ProjectLink item={related} featured/>}
+        {project && <ProjectMedia slug={slug}/>}
+      </div>
+    </div>
+    <CompanionLinks section={section} slug={slug}/>
+  </article></Shell>
 }

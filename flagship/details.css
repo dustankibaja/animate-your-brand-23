@@ -1,0 +1,248 @@
+/* Detail mastheads */
+.folio {
+  --ink:#050a10;
+  --accent:#44f4d2;
+  --quiet:#bac7ce;
+  --rule:#ffffff30;
+  --paper:#f2f4ef;
+  --space:clamp(65px,8vw,150px);
+  --curve:clamp(14px,1.5vw,28px);
+  background:radial-gradient(ellipse 57% min(51vw,920px) at 84% 0,#0c343b,transparent 93%),var(--ink);
+  color:var(--paper);
+  padding-top:calc(var(--clear,110px) + clamp(10px,1.6vw,32px));
+  overflow-wrap:anywhere;
+}
+.folio-width {width:min(calc(100% - 2 * var(--edge)),1560px);margin-inline:auto}
+.folio :is(h1,h2,h3) {font-weight:400;text-wrap:balance;line-height:1.06;letter-spacing:-.055em}
+.folio :is(h1,h2) {letter-spacing:-.067em;-webkit-text-stroke:.012em}
+.folio :is(h1,h2) em {color:var(--accent);font:italic 400 1.045em/.96 Editorial,Georgia,serif;letter-spacing:-.028em;-webkit-text-stroke:0}
+.folio h1 {font-size:clamp(3rem,6.65vw,7.45rem);line-height:1.015;margin:24px 0 28px}
+.folio h1 span {color:var(--accent)}
+.folio h2 {font-size:clamp(2.625rem,4.4vw,4.9rem)}
+.folio h3 {font-size:clamp(1.5rem,2.1vw,2.4rem);letter-spacing:-.046em;line-height:1.14}
+.folio-index,.folio-label,.folio-notes section>span {
+  font:400 clamp(.75rem,.89vw,.95rem)/1.5 Mono,monospace;
+  text-transform:uppercase;letter-spacing:.085em;
+}
+.folio-index {
+  color:var(--quiet);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 26px;border-bottom:1px solid var(--rule);padding-bottom:14px;
+}
+.folio-index a,.folio-label,.folio-action,.folio-textlink,.folio-actions {display:inline-flex;align-items:center;gap:11px}
+.folio-index a {min-height:44px;margin-block:-10px}
+.folio-index a:hover,.folio-textlink,.folio-label,.folio-notes section>span {color:var(--accent)}
+.folio-index i {opacity:.66;font-style:normal;padding-inline:6px}
+.folio-label::before {content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.folio-hero,.folio-spread,.folio-featured {
+  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%;
+}
+.folio-hero {padding-block:clamp(50px,5.3vw,96px) clamp(66px,6.3vw,112px)}
+.folio-intro>p {font-size:clamp(1.1rem,1.45vw,1.55rem);line-height:1.55;max-width:29em;letter-spacing:-.024em;color:var(--quiet)}
+.folio-intro .folio-role {font-size:clamp(.88rem,1vw,1.1rem);color:var(--paper);margin-top:16px}
+.folio-action,.folio-actions {margin-top:clamp(26px,2.8vw,48px)}
+.folio-action,.folio-actions .outline {padding:0 24px;min-height:54px;border-radius:100px;font-size:1rem;justify-content:center;letter-spacing:-.036em}
+.folio-action {background:var(--accent);color:var(--ink);font-weight:700;gap:16px}
+.folio-action:hover {background:#bbffef;transform:translateY(-2px)}
+.folio-textlink {margin-top:26px;border-bottom:1px solid;padding-block:8px;font-size:clamp(1rem,1.15vw,1.25rem);line-height:1.25}
+.folio-textlink:hover {color:inherit}
+.folio a svg,.folio button svg {transition:transform .32s}
+.folio :is(a,button):is(:hover,:focus-visible) .lucide-arrow-up-right {transform:translate(2px,-2px)}
+.folio-index a:hover svg {transform:translateX(-4px)}
+.folio-work h1,.folio-profile h1 {font-size:clamp(3.95rem,8.45vw,9.45rem)}
+.folio-insights h1 {font-size:clamp(2.9rem,5.6vw,6.25rem)}
+.folio-cover {display:grid;place-items:center}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes folio-introduce {from {translate:0 20px}}
+  .folio-intro,.folio-cover,.folio-mark {animation:folio-introduce .7s cubic-bezier(.17,1,.3,1)}
+  .folio-cover,.folio-mark {animation-duration:1s}
+}
+.folio-cover>* {width:100%;border-radius:var(--curve)}
+.folio-cover .art {aspect-ratio:1.31}
+.folio :is(.folio-frame,.folio-cover)>.wing .art-note {color:#031a19;background:#cefff4;padding:.28em .7em;border-radius:2em;font-size:clamp(.6rem,2.2cqw,.82rem)}
+.folio-code,.folio-symbol,.folio-picture {background-repeat:no-repeat}
+.folio-code {background:#000 url(/prism.webp) center/94% auto no-repeat}
+.folio-symbol {background-image:url(/services.webp);background-size:303% 303%}
+.folio-picture {background-image:url(/insights.webp);background-size:203% 304%;aspect-ratio:1.5}
+.folio-cover :is(.folio-code,.folio-symbol) {
+  width:min(75%,43svh);min-width:65%;aspect-ratio:4/5;transform:rotate(6deg);
+  border-radius:calc(var(--curve) * 1.25);box-shadow:0 35px 70px -24px #000b;
+  outline:1px solid #ffffff45;outline-offset:-1px;
+}
+
+/* Reading section */
+.folio-paper {
+  background:var(--paper);color:var(--ink);
+  --rule:#142b3633;--quiet:#394750;--accent:#007265;
+  padding-block:var(--space);border-radius:calc(var(--curve) * 1.5);
+}
+.folio-paper :focus-visible {outline-color:var(--accent)}
+.folio-spread {align-items:start;grid-template-columns:minmax(0,40fr) minmax(0,50fr);gap:10%}
+.folio-aside {position:sticky;top:calc(var(--clear,110px) + 20px)}
+.folio-aside h2 {margin-top:20px}
+.folio-aside p,.folio-notes p,.folio-project p,.folio-profile .folio-paper p {
+  font-size:clamp(1rem,1.24vw,1.3rem);color:var(--quiet);line-height:1.68;max-width:40em;margin-top:14px;
+}
+.folio-aside p {margin-top:24px}
+.folio-notes section {
+  display:grid;grid-template-columns:2em 1fr;gap:clamp(8px,1.25vw,22px);
+  border-top:1px solid var(--rule);padding:clamp(27px,2.65vw,46px) 0;
+}
+.folio-notes section:last-child {padding-bottom:0}
+.folio-notes section>span {padding-top:.35em}
+.folio-preview,.folio-album,.folio-film,.folio-featured {margin:var(--space) 0 0;scroll-margin-top:56px}
+.folio-album,.folio-film {display:grid;align-items:center;gap:clamp(12px,1.6vw,26px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.folio-album {grid-template-columns:3.25fr 1fr}
+.folio :is(figure,.folio-frame) :is(img,video) {border-radius:var(--curve)}
+.folio figcaption {grid-column:1/-1;font-size:.925rem;color:var(--quiet)}
+.folio-preview {
+  background:var(--ink);color:var(--paper);border-radius:var(--curve);
+  padding:clamp(22px,3.6vw,64px);--accent:#44f4d2;--rule:#ffffff30;
+}
+.folio-preview :focus-visible {outline-color:var(--accent)}
+.folio-preview .demo {gap:3vw;animation:none}
+.folio-preview .demo-copy h2 {font-size:clamp(2.5rem,4vw,4.5rem)}
+.folio-preview .demo-copy p {color:#bac7ce}
+.folio-preview .tabs {justify-content:space-between;flex-wrap:wrap;width:100%;gap:8px 12px}
+.folio-preview .tabs button {min-height:40px}
+.folio-preview .receipt-info h3 {font-size:clamp(1.4rem,1.8vw,2rem)}
+.folio-preview .caption {padding:0 6px}
+
+/* Related work and directory */
+.folio-shelf,.folio-delivery {padding-block:var(--space)}
+.folio-pair,.folio-trio,.folio-capabilities>div,.folio-list {
+  margin-top:clamp(34px,4vw,72px);display:grid;gap:clamp(32px,3vw,55px) 3%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.folio-project .folio-label {margin-top:26px}
+.folio-project h3,.folio-capabilities h3,.folio-trio h3 {display:flex;align-items:center;justify-content:space-between;gap:15px}
+.folio-project h3 {margin-top:9px;font-size:clamp(2.15rem,3.55vw,4rem)}
+.folio-project h3 svg {width:.85em;height:.85em;stroke-width:1.5}
+.folio-frame {overflow:hidden;border-radius:var(--curve)}
+.folio-frame .art {border-radius:0;transition:transform .65s cubic-bezier(.17,1,.3,1)}
+.folio .folio-frame img {border-radius:0}
+.folio a:is(:hover,:focus-visible) {color:var(--accent)}
+.folio a.folio-action:is(:hover,:focus-visible) {color:var(--ink)}
+.folio a:is(:hover,:focus-visible) .folio-frame .art {transform:scale(1.035)}
+.folio-featured {border-top:1px solid var(--rule);padding-top:calc(var(--space) * .75);gap:8%;grid-template-columns:42% 1fr}
+.folio-featured .folio-label {margin:0}
+.folio-featured h3 {margin-top:20px;font-size:clamp(2.8rem,5.8vw,6.25rem)}
+.folio-list,.folio-trio {grid-template-columns:repeat(3,minmax(0,1fr))}
+.folio-list,.folio-capabilities>div {row-gap:0}
+.folio-reading {grid-template-columns:repeat(2,minmax(0,1fr))}
+.folio-list a {
+  display:flex;align-items:center;border-top:1px solid var(--rule);padding-block:20px;gap:5%;
+  font-size:clamp(1.0625rem,1.35vw,1.5rem);line-height:1.25;letter-spacing:-.033em;
+}
+.folio-list a>div {flex:none;width:clamp(44px,4.15vw,78px);border-radius:8px;aspect-ratio:4/5}
+.folio-list a>.folio-picture {width:clamp(82px,8.2vw,145px);aspect-ratio:1.5}
+.folio-list a>svg {margin-left:auto;color:var(--accent)}
+
+/* Studio profile */
+.folio-actions {flex-wrap:wrap;display:flex;gap:14px}
+.folio-actions .folio-action {margin-top:0}
+.folio-mark {display:grid;place-items:center;aspect-ratio:1.35;position:relative;isolation:isolate}
+.folio-mark::before {
+  content:"";position:absolute;inset:-7%;border-radius:50%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#12c4af3d,transparent),repeating-radial-gradient(ellipse closest-side,#59f7d84d 0 1px,transparent 1.5px 4%);
+  mask-image:radial-gradient(ellipse closest-side,#000 33%,transparent 100%);
+}
+.folio-mark .monogram {width:62%;color:var(--accent);transform:rotate(-10deg);filter:drop-shadow(0 10px 18px #13e4bf36)}
+.folio-trio h3 {margin-top:24px}
+.folio-profile .folio-paper .folio-credit {font-size:clamp(.85rem,1.02vw,1.12rem);color:var(--accent);margin-top:6px}
+.folio-capabilities {margin-top:var(--space)}
+.folio-capabilities>div {column-gap:8%}
+.folio-capabilities a {border-top:1px solid var(--rule);padding-block:30px}
+.folio-capabilities h3 {font-size:clamp(1.4rem,1.86vw,2.2rem)}
+.folio-notes p.folio-output {color:var(--accent);font-size:clamp(.95rem,1.05vw,1.15rem)}
+
+@media (max-width:1000px) {
+  .folio-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .folio-spread {gap:6%}
+  .folio-actions {gap:10px}
+  .folio-actions :is(.outline,.folio-action) {flex:1 1 auto;font-size:.925rem;min-height:48px;padding-inline:18px}
+  .folio-preview .tabs button {font-size:.9rem}
+}
+@media (max-width:760px) {
+  .folio {padding-top:calc(var(--clear,100px) + 12px);background:radial-gradient(ellipse 85% 500px at 100% 0,#0c343b,transparent),var(--ink)}
+  .folio-hero,.folio-spread,.folio-featured,.folio-pair,.folio-list,.folio-trio,.folio-capabilities>div {grid-template-columns:minmax(0,1fr)}
+  .folio-hero {padding-block:40px 52px;gap:38px}
+  .folio h1 {font-size:clamp(2.45rem,11.8vw,4.6rem);margin:18px 0 21px}
+  .folio-work h1,.folio-profile h1 {font-size:clamp(3rem,15vw,5.6rem)}
+  .folio h2 {font-size:clamp(2.2rem,9.5vw,3.4rem)}
+  .folio-intro>p {font-size:1.08rem;line-height:1.5}
+  .folio-intro .folio-role {font-size:.91rem}
+  .folio-cover :is(.folio-code,.folio-symbol) {width:64%;min-width:0;max-width:275px}
+  .folio-spread {gap:38px}
+  .folio-aside {position:static}
+  .folio-notes section {grid-template-columns:1.5em minmax(0,1fr)}
+  .folio-notes section>span {padding-top:.22em}
+  .folio-notes section p {margin-top:10px}
+  .folio-preview {padding:24px 16px 16px;margin-inline:-3%}
+  .folio-preview .demo {gap:20px;grid-template-columns:minmax(0,1fr)}
+  .folio-preview .tabs {gap:5px}
+  .folio-preview .tabs button {font-size:.8rem}
+  .folio-preview .simulation {gap:10px}
+  .folio-preview .caption {font-size:.68rem}
+  .folio-film {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .folio-film video {grid-column:1/-1;max-height:76svh;background:black}
+  .folio-album {grid-template-columns:2.65fr 1fr}
+  .folio-album img:first-child {height:100%;object-fit:cover}
+  .folio-pair,.folio-trio {row-gap:44px}
+  .folio-featured {gap:24px}
+  .folio-featured h3 {margin-top:9px}
+  .folio-project .folio-label,.folio-trio h3 {margin-top:19px}
+  .folio-featured .folio-label {margin-top:0}
+  .folio-list a {padding-block:15px}
+  .folio-profile .folio-index {font-size:.69rem;gap:5px 14px}
+  .folio-profile .folio-hero {position:relative;isolation:isolate}
+  .folio-profile h1 {font-size:clamp(2.6rem,12vw,5.4rem)}
+  .folio-mark {position:absolute;right:-1vw;top:2%;width:64%;z-index:-1;opacity:.1}
+}
+@media (max-width:380px) {
+  .folio-preview .tabs {display:grid;grid-template-columns:1fr 1fr}
+  .folio-preview .caption {bottom:13px}
+  .folio-actions>* {width:100%}
+}
+@media (max-height:700px) {
+  .folio-aside {position:static}
+}
+
+/* The downloadable profile is a single sheet with links and contact details.
+   Keep the deliverables from the seven steps when space is limited on paper. */
+@media print {
+  .folio,.folio-paper {
+    background:white;color:black;--quiet:#27353e;--rule:#b6c9cc;--accent:#00685a;
+    padding:0;--space:15pt;
+  }
+  .folio-width {width:100%;max-width:none}
+  .folio-profile .folio-hero {position:relative}
+  .folio-profile .folio-mark {display:block;position:absolute;inset:0 0 auto auto;width:43pt;opacity:1;z-index:auto}
+  .folio-profile .folio-mark::before {display:none}
+  .folio-profile .folio-mark .monogram {display:block;width:100%;transform:none;filter:none;color:var(--accent)}
+  .folio-index {padding-bottom:6pt;font-size:8pt;letter-spacing:.06em}
+  .folio-index a {min-height:0;margin:0}
+  .folio-hero,.folio-spread {display:block;padding:0}
+  .folio-cover,.folio-mark,.folio-label,.folio-actions,.folio-action,.folio-shelf,.folio-frame,.folio-preview,
+  .folio button,.folio svg,.folio-film,.folio-album {display:none}
+  .folio :is(h1,h2,h3) {break-after:avoid;letter-spacing:-.035em;font-weight:700}
+  .folio h1,.folio-work h1,.folio-profile h1 {font-size:29pt;margin:8pt 0}
+  .folio h2 {margin:15pt 0 7pt;font-size:16pt}
+  .folio h3,.folio-capabilities h3,.folio-project h3 {font-size:11pt;margin:0}
+  .folio .folio-intro>p,.folio .folio-aside p,.folio .folio-notes p,.folio .folio-project p,.folio-profile .folio-paper p {
+    font-size:9.5pt;line-height:1.4;margin:3pt 0;max-width:none;text-wrap:initial;
+  }
+  .folio-textlink {font-size:10pt;padding:0;margin-top:3pt;border:none}
+  .folio-aside {position:static}
+  .folio-notes section {padding:6pt 0;gap:6pt;grid-template-columns:1.5em 1fr;break-inside:avoid}
+  .folio-notes section>span {font-size:8pt;padding-top:1pt}
+  .folio-capabilities {margin:0}
+  .folio-trio,.folio-capabilities>div,.folio-delivery .folio-notes {display:grid;grid-template-columns:repeat(2,1fr);margin:0;gap:5pt 16pt}
+  .folio-trio {grid-template-columns:repeat(3,1fr);gap:12pt}
+  .folio-trio a,.folio-capabilities a,.folio-delivery .folio-notes section {
+    border-top:1px solid var(--rule);padding:5pt 0 0;break-inside:avoid;
+  }
+  .folio-featured {display:block;break-inside:avoid;padding-top:8pt}
+  .folio-profile .folio-paper p,.folio-delivery .folio-notes p.folio-output {margin:2pt 0 0;font-size:9pt;line-height:1.27}
+  .folio-profile .folio-paper .folio-credit {font-size:8.5pt;line-height:1.25;margin-top:3pt}
+  .folio-delivery .folio-notes p:not(.folio-output) {display:none}
+}

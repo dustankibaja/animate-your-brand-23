@@ -29,6 +29,8 @@ export function ProjectArt({name}:{name:string}){
  <div className="linebar"><span><Store size={20}/>Merchant</span><span>Orders</span></div>
  <span className="tiny">Order value</span><strong>TZS 60,000</strong><div className="chart">{[23,35,21,64,42,76,58,96,65,85,72,97].map((h,i)=><i key={i} style={{height:h+'%'}}/>)}</div></div>
  <div className="sale"><span><Check size={18}/></span><div><b>Referral recorded</b><small>Order #KB-024</small></div></div><span className="art-note">Illustrative interface</span></div>
- :name==='albastini'?<div className="art alba"><img loading="lazy" src="/table.jpg" alt="A hand of Albastini cards at the table"/></div>
+ :name==='albastini'?<div className="art alba"><img loading="lazy" src="/table.jpg" alt="A hand of Albastini cards at the table"/>
+ <div className="browser-window"><div aria-hidden="true"><i/><i/><i/></div>
+ <img loading="lazy" width="1280" height="800" src="/assets/projects/albastini.webp" alt="Albastini website featuring its physical deck and mobile game"/></div></div>
  :<div className="art gem">{['intro','identity','quiz'].map((a,i)=><img key={a} loading="lazy" src={'/'+a+'.webp'} alt={i===1?'Gemineye campaign storyboards':''}/>)}</div>
 }

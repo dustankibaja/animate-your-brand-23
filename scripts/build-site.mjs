@@ -8,7 +8,7 @@ import {projects,services,guides,email} from '../flagship/content.js'
 if(!existsSync('node_modules/esbuild/package.json')){
  execFileSync('npm',['ci','--no-audit','--no-fund'],{stdio:'inherit'})
 }
-const {build}=await import('esbuild')
+const {build,transform}=await import('esbuild')
 // Retain previously indexed service, article and portfolio URLs.
 await import('./build-archive.mjs')
 const origin=new URL(process.env.SITE_URL||'https://kb-softwares.vercel.app').origin
@@ -17,7 +17,8 @@ await cp('media','dist',{recursive:true})
 const opts={bundle:true,jsx:'automatic',format:'esm',logLevel:'error',target:'es2020'}
 const output=await build({...opts,entryPoints:['flagship/client.tsx'],platform:'browser',minify:true,outdir:'dist/assets',entryNames:'kb-[hash]',metafile:true,define:{'process.env.NODE_ENV':'"production"'}})
 const js=Object.keys(output.metafile.outputs).find(k=>k.endsWith('.js')).slice(4)
-const styles=(await Promise.all(['globals','flagship'].map(file=>readFile('flagship/'+file+'.css','utf8')))).join('\n')
+const sourceCSS=(await Promise.all(['globals','flagship','editorial','details','listings','archive'].map(file=>readFile('flagship/'+file+'.css','utf8')))).join('\n')
+const {code:styles}=await transform(sourceCSS,{loader:'css',minify:true,target:'es2020'})
 const css='/assets/kb-'+createHash('sha256').update(styles).digest('hex').slice(0,12)+'.css'
 await writeFile('dist'+css,styles)
 const server='node_modules/.kb-render.mjs'
@@ -43,14 +44,32 @@ for(const [route,name,description] of pages){
   {'@type':'Organization','@id':origin+'/#organization',name:'KB Softwares',url:origin+'/',logo:origin+'/assets/kb-logo.webp',email,telephone:'+255759340243',sameAs:['https://www.instagram.com/kbsoftwareshq/'],founder:{'@type':'Person',name:'Dustan Kibaja'},address:{'@type':'PostalAddress',addressLocality:'Dar es Salaam',addressCountry:'TZ'}},
   {'@type':route.startsWith('/insights/')&&route!='/insights/'?'Article':'WebPage',name:title,description,url:canonical,publisher:{'@id':origin+'/#organization'}}
  ]}
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title>'+
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#050a10"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title>'+
   '<meta name="description" content="'+escape(description)+'"><meta name="robots" content="'+(preview||route==='/leads/'?'noindex, nofollow':'index, follow')+'">'+
-  '<link rel="canonical" href="'+canonical+'"><link rel="icon" href="/favicon.svg"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+origin+'/development.webp">'+
-  (route==='/'?'<link rel="preload" href="/development.webp" as="image" fetchpriority="high">':'')+
+  '<link rel="canonical" href="'+canonical+'"><link rel="icon" href="/favicon.svg"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+origin+'/prism.webp">'+
+  (route==='/'?'<link rel="preload" href="/prism.webp" as="image" fetchpriority="high"><link rel="preload" href="/editorial.woff2" as="font" type="font/woff2" crossorigin>':'')+
   '<link rel="preload" href="/Inter_400Regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="'+css+'">'+
   '<script type="application/ld+json">'+JSON.stringify(structured).replaceAll('<','\\u003c')+'</script></head><body><div id="root" data-route="'+route+'">'+render(route)+'</div><script type="module" src="'+js+'"></script></body></html>'
  await mkdir('dist'+route,{recursive:true})
  await writeFile('dist'+route+'index.html',html)
+}
+// Keep the copy, routes and structured data of earlier indexed pages while
+// serving them with the same navigation, project enquiry and typography.
+for(const file of (await readdir('dist',{recursive:true})).filter(f=>f.endsWith('.html'))){
+ const raw=await readFile('dist/'+file,'utf8')
+ if(raw.includes('data-route='))continue
+ const body=raw.match(/<main id="main">([\s\S]+?)<\/main>/)?.[1]
+ if(!body)throw new Error('Missing main content in '+file)
+ const content=body.replace(/<section class="wrap cta">[\s\S]*?<\/section>/g,'')
+ const route='/'+file.replace(/index\.html$/,'')
+ const head=raw.slice(0,raw.indexOf('</head>'))
+  .replace('<script type="module" src="/assets/site.js"></script>','')
+  .replace('/assets/site.css',css)
+  .replaceAll('dustankibaja22@gmail.com',email)
+  .replaceAll('kbsoftwares.hq/','kbsoftwareshq/')
+  .replace('#0b1114','#050a10')
+ const html=head+'</head><body><div id="root" data-route="'+route+'">'+render(route,content)+'</div><script type="module" src="'+js+'"></script></body></html>'
+ await writeFile('dist/'+file,html)
 }
 await rm(server,{force:true})
 const routes=(await readdir('dist',{recursive:true})).filter(p=>p.endsWith('index.html')&&p!=='leads/index.html').map(p=>'/'+p.slice(0,-10)).sort()
