@@ -5,7 +5,7 @@ const input=new URL(process.argv[2]||publicOrigin).origin;
 const origin=input==='https://kb-softwares.vercel.app'?publicOrigin:input;
 if(input!==origin){
  const moved=await fetch(input+'/work/',{redirect:'manual'});
- assert([301,308].includes(moved.status));
+ assert([301,308].includes(moved.status),'Unexpected legacy host status '+moved.status);
  assert.equal(new URL(moved.headers.get('location')).pathname.replace(/\/$/,''),'/work');
  assert.equal(new URL(moved.headers.get('location')).origin,origin);
 }

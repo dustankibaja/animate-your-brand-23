@@ -392,7 +392,7 @@ function WorkReel(){
  }
  const swipe=useSwipe(shift)
  return <section className="workreel" ref={reel} id="work"><div className="pinned">
- <div className="reelhead"><h2><a href="/work/" aria-label="View all projects">Our <em>projects.</em><ArrowUpRight aria-hidden="true"/></a></h2><div><span className="which">01 / 03</span><Controls name="project" step={shift}/></div></div>
+ <div className="reelhead"><h2><a href="/work/">Our <em>projects.</em><ArrowUpRight aria-hidden="true"/></a></h2><div><span className="which">01 / 03</span><Controls name="project" step={shift}/></div></div>
  <div className="gallery" {...swipe}>{[projects[1],projects[0],projects[2]].map(p=><a className={'feature '+p.slug} href={'/work/'+p.slug+'/'} key={p.slug}>
  <ProjectArt name={p.slug}/><div className="feature-text"><span>{p.slug==='winger'?'Co-founded venture · Engineering':p.tag}</span><div><div><h3>{p.name}</h3><p>{p.headline}</p></div><span aria-label="View project"><ArrowUpRight/></span></div></div>
  </a>)}</div></div></section>
