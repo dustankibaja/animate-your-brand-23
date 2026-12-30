@@ -2,6 +2,7 @@ import {ArrowUpRight} from 'lucide-react'
 import {Shell,Start,Mark} from '../Shell'
 import {ProjectArt} from '../Work'
 import {projects,services,processSteps,email} from '../content'
+import {profiles,questions} from '../studio'
 import Print from './Print'
 
 export const metadata = {title:'Company profile'}
@@ -29,7 +30,7 @@ export default function Profile() {
         <section className="folio-experience">
           <h2>Selected <em>experience</em></h2>
           <div className="folio-trio">{projects.map(p=>
-            <a key={p.slug} href={'/work/'+p.slug}>
+            <a key={p.slug} href={'/work/'+p.slug+'/'}>
               <div className="folio-frame" aria-hidden="true"><ProjectArt name={p.slug}/></div>
               <h3>{p.name}<ArrowUpRight size={22} aria-hidden="true"/></h3>
               <p className="folio-credit">{p.role}</p>
@@ -37,10 +38,11 @@ export default function Profile() {
             </a>)}
           </div>
         </section>
+        <div className="studio-links"><a href="/work/">All case studies <ArrowUpRight size={18}/></a></div>
         <section className="folio-capabilities">
           <h2>Capabilities</h2>
           <div>{services.map(s=>
-            <a key={s.slug} href={'/services/'+s.slug}>
+            <a key={s.slug} href={'/services/'+s.slug+'/'}>
               <h3>{s.title}<ArrowUpRight size={19} aria-hidden="true"/></h3>
               <p>{s.summary}</p>
             </a>)}
@@ -59,6 +61,20 @@ export default function Profile() {
           <span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
           <div><h3>{head}</h3><p>{description}</p><p className="folio-output">{output}</p></div>
         </section>)}
+      </div>
+    </section>
+    <section className="folio-paper">
+      <div className="folio-width folio-spread">
+        <div className="folio-aside">
+          <h2>Before we <em>start</em></h2>
+          <p>Find KB Softwares on</p>
+          <div className="studio-links">{profiles.map(([name,url])=>
+            <a key={name} href={url}>{name} <ArrowUpRight size={16} aria-hidden="true"/></a>
+          )}</div>
+        </div>
+        <div className="folio-notes">{questions.map(([q,a],i)=>
+          <section key={q}><span aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><h3>{q}</h3><p>{a}</p></div></section>
+        )}</div>
       </div>
     </section>
   </article></Shell>

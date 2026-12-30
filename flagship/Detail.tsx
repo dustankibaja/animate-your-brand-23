@@ -3,6 +3,9 @@ import {Shell,Start} from './Shell'
 import {Demo,ProjectArt} from './Work'
 import {projects,services,guides,serviceCards,topics} from './content'
 
+import {serviceDetails} from './studio'
+import {cases} from './cases'
+const examples:Record<string,string>={'mobile-apps':'garilink','online-shops':'ea-luxurious',systems:'payping',motion:'studio-film',websites:'hq-logistics',design:'nummo','custom-software':'learning-platform'}
 type Params = {section:string, slug:string}
 type Project = typeof projects[number]
 const number = (n:number) => String(n).padStart(2,'0')
@@ -20,7 +23,7 @@ function Artwork({section, index}:{section:string, index:number}) {
 }
 
 function ProjectLink({item, featured=false}:{item:Project, featured?:boolean}) {
-  return <a href={'/work/'+item.slug} className={'folio-project'+(featured?' folio-featured':'')}>
+  return <a href={'/work/'+item.slug+'/'} className={'folio-project'+(featured?' folio-featured':'')}>
     <div className="folio-frame" aria-hidden="true"><ProjectArt name={item.slug}/></div>
     <div>
       <span className="folio-label">{featured?'Related project':item.tag}</span>
@@ -39,7 +42,7 @@ function CompanionLinks({section,slug}:Params) {
     {work
       ? <div className="folio-pair">{projects.filter(p=>p.slug!==slug).map(p=><ProjectLink key={p.slug} item={p}/>)}</div>
       : <div className={'folio-list'+(reading?' folio-reading':'')}>
-          {items.map((item,i)=>item.slug!==slug && <a key={item.slug} href={'/'+section+'/'+item.slug}>
+          {items.map((item,i)=>item.slug!==slug && <a key={item.slug} href={'/'+section+'/'+item.slug+'/'}>
             <Artwork section={section} index={i}/>
             <span>{item.title}</span>
             <ArrowUpRight size={19} aria-hidden="true"/>
@@ -77,6 +80,8 @@ export default function Detail({section,slug}:Params) {
   const title = 'name' in item ? item.name : item.title
   const split = title.lastIndexOf(' ')
   const notes = 'steps' in item ? item.steps : item.body
+  const details = service && serviceDetails[slug]
+  const example = service && cases.find(p=>p.slug===examples[slug])
   const related = projects.find(p=>p.slug===service?.work)
 
   return <Shell><article className={'folio folio-'+section}>
@@ -89,7 +94,7 @@ export default function Detail({section,slug}:Params) {
         <div className="folio-intro">
           <span className="folio-label">{category}</span>
           <h1>{split<0 ? <>{title}<span>.</span></> : <>{title.slice(0,split)} <em>{title.slice(split+1)}</em></>}</h1>
-          <p>{item.summary}</p>
+          <p>{details ? details[1] : item.summary}</p>
           {project && <p className="folio-role">{project.role}</p>}
           {service && <Start style="folio-action" service={service.title}>Start a project<ArrowUpRight size={19} aria-hidden="true"/></Start>}
           {project && (slug==='albastini'
@@ -113,12 +118,20 @@ export default function Detail({section,slug}:Params) {
               <span aria-hidden="true">{number(i+1)}</span>
               <div><h3>{head}</h3><p>{para}</p></div>
             </section>)}
+            {details && <section><span aria-hidden="true">{number(notes.length+1)}</span><div>
+              <h3>{details[2]}</h3><p>{details[3]}</p>
+              {example && <p><a href={'/work/'+example.slug+'/'}>Read the {example.name} case study</a></p>}
+            </div></section>}
           </div>
         </div>
         {related && <ProjectLink item={related} featured/>}
         {project && <ProjectMedia slug={slug}/>}
       </div>
     </div>
+    {project && <div className="folio-width studio-links">
+      <a href="/work/">All case studies <ArrowUpRight size={16}/></a>
+      {slug==='gemineye' && <a href="https://www.gemineye.app/">Visit Gemineye <ArrowUpRight size={16}/></a>}
+    </div>}
     <CompanionLinks section={section} slug={slug}/>
   </article></Shell>
 }

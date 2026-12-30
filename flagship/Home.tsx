@@ -164,7 +164,7 @@ function useDeck(){
      cards[selected].removeAttribute('aria-hidden')
      counter.textContent=number(selected+1)
      caption.textContent=services[selected].title
-     featured.href='/services/'+services[selected].slug
+     featured.href='/services/'+services[selected].slug+'/'
      progress.style.transform='scaleX('+((selected+1)/length)+')'
      active=selected
     }
@@ -308,7 +308,7 @@ function Studio(){
  const {el,shift}=useDeck()
 
  const swipe=useSwipe(shift)
- const list=<PanelList title="Our services" label="All services">{services.map((item,i)=><a href={'/services/'+item.slug} key={item.slug}><i style={illustration(i)}/>{item.title}<Plus size={20}/></a>)}</PanelList>
+ const list=<PanelList title="Our services" label="All services">{services.map((item,i)=><a href={'/services/'+item.slug+'/'} key={item.slug}><i style={illustration(i)}/>{item.title}<Plus size={20}/></a>)}</PanelList>
  return <section className="studio" ref={el}>
   <div className="pinned" data-scene="intro">
    <div className="aura"><Orbit/></div>
@@ -318,7 +318,7 @@ function Studio(){
      <h1><span>Websites, shops</span><br/><span>and the software</span><br/><em>behind them.</em></h1>
     </div>
     <div className="pitch">
-     <p>KB Softwares is a design and engineering studio in Dar es Salaam. We build apps, online shops and the systems that keep them running.</p>
+     <p>KB Softwares builds websites, mobile apps and business systems in Dar es Salaam, Tanzania. We also design brands and motion graphics.</p>
      <div className="pitch-actions"><Start style="white-ink">Start a project <ArrowUpRight size={19}/></Start><a href="#work">View projects <ArrowDown size={18}/></a></div>
     </div>
     <div className="intro-rail">
@@ -329,16 +329,16 @@ function Studio(){
    <div className="service-index"><div className="running" aria-hidden="true">Design · Development · Growth · Automation · Marketing · Creative · Digital strategy</div>
    <h2>Our <em>services.</em></h2><div className="all-services">{list}</div></div>
    <div className="origin" {...swipe}>
-   {services.map((item,i)=><a className="specimen" href={'/services/'+item.slug} key={item.slug} tabIndex={i? -1:0}>
+   {services.map((item,i)=><a className="specimen" href={'/services/'+item.slug+'/'} key={item.slug} tabIndex={i? -1:0}>
     <div className="mount"/><div className="sculpture"><div className="artwork" style={illustration(i)}/></div><div className="card-info"><div className="card-top"><span>{serviceCards[i][0]}</span><span><Plus strokeWidth={1.8}/></span></div>
     <div><h3>{item.title}</h3><p>{serviceCards[i][1]}</p></div></div></a>)}
    </div>
    <div className="deckbar"><span className="tracker"><span className="position">01</span><i><b className="progressfill"/></i>{length}</span>
-    <a className="service-name" aria-live="polite" href={'/services/'+services[0].slug}><span>{services[0].title}</span><ArrowUpRight size={16}/></a>
+    <a className="service-name" aria-live="polite" href={'/services/'+services[0].slug+'/'}><span>{services[0].title}</span><ArrowUpRight size={16}/></a>
     <Controls name="service" step={shift}/></div>
   </div>
   <div id="services" className="service-jump"/>
-  <div className="all-static"><h2>Our services</h2>{services.map((item,i)=><a href={'/services/'+item.slug} key={item.slug}><i style={illustration(i)}/><span>{item.title}</span><Plus size={20}/></a>)}</div>
+  <div className="all-static"><h2>Our services</h2>{services.map((item,i)=><a href={'/services/'+item.slug+'/'} key={item.slug}><i style={illustration(i)}/><span>{item.title}</span><Plus size={20}/></a>)}</div>
  </section>
 }
 
@@ -353,7 +353,7 @@ function Standard(){
  const ref=useScene(drawStandard)
  return <section ref={ref} className="standard" id="about"><div className="pinned">
  <div className="statement"><h2><span>The <em>optimum</em></span> <span>is just<br/>good enough.</span></h2>
- <div className="principle"><p>We measure our work by what changes for you. Can customers check out faster? Can your team process an order without entering it twice?</p><a href="/profile">About KB Softwares <ArrowUpRight size={16}/></a></div></div>
+ <div className="principle"><p>We measure our work by what changes for you. Can customers check out faster? Can your team process an order without entering it twice?</p><a href="/profile/">About KB Softwares <ArrowUpRight size={16}/></a></div></div>
  <div className="bloom"><Orbit/><Mark/></div>
  </div></section>
 }
@@ -392,8 +392,8 @@ function WorkReel(){
  }
  const swipe=useSwipe(shift)
  return <section className="workreel" ref={reel} id="work"><div className="pinned">
- <div className="reelhead"><h2>Our <em>projects.</em></h2><div><span className="which">01 / 03</span><Controls name="project" step={shift}/></div></div>
- <div className="gallery" {...swipe}>{[projects[1],projects[0],projects[2]].map(p=><a className={'feature '+p.slug} href={'/work/'+p.slug} key={p.slug}>
+ <div className="reelhead"><h2><a href="/work/" aria-label="View all projects">Our <em>projects.</em><ArrowUpRight aria-hidden="true"/></a></h2><div><span className="which">01 / 03</span><Controls name="project" step={shift}/></div></div>
+ <div className="gallery" {...swipe}>{[projects[1],projects[0],projects[2]].map(p=><a className={'feature '+p.slug} href={'/work/'+p.slug+'/'} key={p.slug}>
  <ProjectArt name={p.slug}/><div className="feature-text"><span>{p.slug==='winger'?'Co-founded venture · Engineering':p.tag}</span><div><div><h3>{p.name}</h3><p>{p.headline}</p></div><span aria-label="View project"><ArrowUpRight/></span></div></div>
  </a>)}</div></div></section>
 }
@@ -408,12 +408,11 @@ function Journal(){
  const ref=useScene(drawInsights)
  return <section id="insights" className="journal" ref={ref}><div className="pinned">
  <div className="journalcopy"><h2>Our <em>insights.</em></h2><p>Field notes on software, design and finding your next customer.</p>
- <PanelList label="All insights" title="Our insights">{guides.map((g,i)=><a key={g.slug} href={'/insights/'+g.slug}><i className="thumb" style={journalImage(i)}/>{g.title}<Plus size={18}/></a>)}</PanelList>
+ <PanelList label="All insights" title="Our insights">{guides.map((g,i)=><a key={g.slug} href={'/insights/'+g.slug+'/'}><i className="thumb" style={journalImage(i)}/>{g.title}<Plus size={18}/></a>)}</PanelList>
  </div><div className="panels">
- {guides.map((g,i)=><a key={g.slug} className={'tile tile'+i} href={'/insights/'+g.slug}><div className="thumb" style={journalImage(i)}/><span>{topics[i]}</span>{' '}<strong>{g.title}</strong></a>)}</div>
+ {guides.map((g,i)=><a key={g.slug} className={'tile tile'+i} href={'/insights/'+g.slug+'/'}><div className="thumb" style={journalImage(i)}/><span>{topics[i]}</span>{' '}<strong>{g.title}</strong></a>)}</div>
  </div></section>
 }
 export function HomeBody(){
  return <div className="homepage"><Studio/><div className="night"><Standard/><WorkReel/><Journal/></div></div>
 }
-

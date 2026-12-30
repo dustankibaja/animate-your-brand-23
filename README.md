@@ -1,73 +1,27 @@
-# Welcome to your Lovable project
+# KB Softwares
 
-## Project info
+[KB Softwares](https://www.kbsoftwares.site/) is a software development and design studio in Dar es Salaam, Tanzania, founded by Dustan Kibaja. We build business websites, online shops, mobile apps and custom software. Our creative work includes branding, motion graphics and social media campaigns.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+[Services](https://www.kbsoftwares.site/services/) · [Portfolio](https://www.kbsoftwares.site/work/) · [Company profile](https://www.kbsoftwares.site/profile/) · [Project enquiries](https://www.kbsoftwares.site/contact/)
 
-## How can I edit this code?
+## Selected work
 
-There are several ways of editing your application.
+| Project | Contribution | Evidence |
+| --- | --- | --- |
+| [Albastini](https://www.kbsoftwares.site/work/albastini/) | Website and campaign design for a Tanzanian card game | [Product website](https://albastnicardgame.vercel.app/) |
+| [Gemineye](https://www.kbsoftwares.site/work/gemineye/) | Social creative, storyboard and motion preview | [Product](https://www.gemineye.app/) |
+| [Winger](https://www.kbsoftwares.site/work/winger/) | Marketplace co-founded by Dustan, who leads technology | [Illustrative order flow](https://www.kbsoftwares.site/work/winger/#preview) |
+| [GariLink](https://www.kbsoftwares.site/work/garilink/) | Founder contribution to a rental app | [Flutter implementation](https://github.com/dustankibaja/GariLink/tree/main/mobile_flutter) |
+| [Football Intelligence](https://www.kbsoftwares.site/work/football-intelligence/) | Independent research on probability estimates | [Research documentation](https://github.com/dustankibaja/football-intelligence) |
 
-**Use Lovable**
+## Studio profiles
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+[Clutch](https://clutch.co/profile/kb-softwares) · [GoodFirms](https://www.goodfirms.co/company/kb-softwares) · [The Manifest](https://themanifest.com/company/kb-softwares) · [Instagram](https://www.instagram.com/kbsoftwareshq/)
 
-Changes made via Lovable will be committed automatically to this repo.
+## Development
 
-**Use your preferred IDE**
+Use Node.js 22 or 24. Install with `npm ci`, run `npm test` to build and validate the static output, then use `npm run preview` to view it. The static preview does not run the enquiry API.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+The React pages in `flagship/` render to HTML before browser hydration. Project notes live in `flagship/cases.js`, studio identity and buyer questions in `flagship/studio.js`, and structured data in `scripts/discovery.mjs`. Keep source links public, label prototypes clearly and obtain permission before identifying private clients.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Production uses https://www.kbsoftwares.site/. Set `SITE_PREVIEW=1` to build a non-indexable preview. Run `node scripts/check-public-site.mjs https://www.kbsoftwares.site` after deployment to check the sitemap, metadata, robots rules and page responses.

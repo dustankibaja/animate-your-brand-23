@@ -2,6 +2,9 @@ import {useEffect} from 'react'
 import {ArrowUpRight, Mail, MessageCircle} from 'lucide-react'
 import {Shell,Start} from './Shell'
 import {ProjectArt} from './Work'
+import {ProjectIndex,CaseNote} from './CaseNotes'
+import {cases} from './cases'
+import {moreServices} from './studio'
 import Home from './page'
 import Detail from './Detail'
 import Profile from './profile/page'
@@ -57,7 +60,7 @@ function Services(){
 }
 
 function Projects(){
- return <div className="index-projects">{projects.map(item=>
+ return <><div className="index-projects">{projects.map(item=>
   <a href={'/work/'+item.slug+'/'} key={item.slug}>
    <ProjectArt name={item.slug}/>
    <div className="index-project-info">
@@ -67,7 +70,7 @@ function Projects(){
     <span className="index-read">View project <ArrowUpRight size={19}/></span>
    </div>
   </a>
- )}</div>
+ )}</div><ProjectIndex/></>
 }
 
 function Insights(){
@@ -83,7 +86,7 @@ function Insights(){
 
 const collections={
  services:{title:'services',intro:'From a first storefront to the software that manages orders, payments and delivery.',List:Services},
- work:{title:'projects',intro:'See how we brought a card game online, connected three sides of a marketplace and told a story through motion.',List:Projects},
+ work:{title:'projects',intro:'Explore client work, ventures, prototypes and independent research by KB Softwares and our founder, Dustan Kibaja.',List:Projects},
  insights:{title:'insights',intro:'Practical notes on building software, reaching customers and making it easier for them to respond.',List:Insights}
 }
 export default function App({path,archive}:{path:string,archive?:string}){
@@ -95,10 +98,19 @@ export default function App({path,archive}:{path:string,archive?:string}){
  if(section==='leads')return <Leads/>
  if(section==='contact')return <Contact/>
  if(section==='privacy')return <Privacy/>
+ const entry=section==='work' && cases.find(item=>item.slug===slug)
+ if(entry)return <CaseNote entry={entry}/>
  if(slug)return <Detail section={section} slug={slug}/>
  const {title,intro,List}=collections[section as keyof typeof collections]
  return <Shell><article className="kb-index"><div className="wrap">
   <div className="index-intro"><h1>Our <em>{title}.</em></h1><p>{intro}</p></div>
   <List/>
+  {section==='services' && <div className="studio-links">{moreServices.map(([slug,title])=>
+    <a href={'/services/'+slug+'/'} key={slug}>{title} <ArrowUpRight size={16}/></a>
+  )}</div>}
+  {section==='insights' && <div className="studio-links">
+    <a href="/insights/planning-your-mvp/">Planning your MVP</a>
+    <a href="/insights/website-project-checklist/">Website project checklist</a>
+  </div>}
  </div></article></Shell>
 }

@@ -1,7 +1,7 @@
 {
   "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm test",
   "outputDirectory": "dist",
   "headers": [
     {
@@ -21,6 +21,19 @@
           "value": "noindex, nofollow"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "kb-softwares.vercel.app"
+        }
+      ],
+      "destination": "https://www.kbsoftwares.site/:path*",
+      "permanent": true
     }
   ]
 }
