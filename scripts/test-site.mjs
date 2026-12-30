@@ -69,6 +69,22 @@ for(const [slug,example] of Object.entries(localExamples)){
  assert(html.includes('in Dar es Salaam, Tanzania · KB Softwares</title>'),slug)
  if(slug==='websites')assert(html.includes('lang="sw"'))
 }
+const webPaths={en:'/services/websites/',sw:'/sw/huduma/tovuti/'}
+for (const [language,path] of Object.entries(webPaths)){
+ const html=await readFile('dist'+path+'index.html','utf8')
+ assert(indexed.has(origin+path))
+ assert(html.includes('<html lang="'+language+'">'))
+ for(const [code,route] of Object.entries(webPaths)){
+   assert(html.includes('<link rel="alternate" hreflang="'+code+'" href="'+origin+route+'">'),route)
+   if(route!==path)assert(html.includes('href="'+route+'"'),path+' missing switch')
+ }
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+ assert(graph.some(e=>e['@type']==='WebPage' && e.inLanguage===language))
+ assert(graph.some(e=>e['@type']==='Service' && e.url===origin+path))
+}
+for(const slug of ['web-development','mobile-app-development']){
+ assert(!indexed.has(origin+'/services/'+slug+'/'))
+}
 const home=await readFile('dist/index.html','utf8')
 for(const item of [...services,...projects,...guides])assert(home.includes('/'+item.slug+'/"'),item.slug)
 assert.equal(home.includes('google-site-verification'),!preview && origin===publicOrigin)

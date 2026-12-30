@@ -34,6 +34,26 @@
       ],
       "destination": "https://www.kbsoftwares.site/:path*",
       "permanent": true
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "/services/websites/",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development/",
+      "destination": "/services/websites/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-app-development",
+      "destination": "/services/mobile-apps/",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-app-development/",
+      "destination": "/services/mobile-apps/",
+      "permanent": true
     }
   ]
 }

@@ -89,7 +89,9 @@ export default function Detail({section,slug}:Params) {
     <div className="folio-width">
       <div className="folio-index">
         <a href={'/'+section+'/'}><ArrowLeft size={18} aria-hidden="true"/>All {project?'projects':section}</a>
-        <span aria-hidden="true">{number(index+1)} <i>/</i> {number(siblings.length)}</span>
+        {service && slug==='websites'
+          ? <a href="/sw/huduma/tovuti/" lang="sw" hrefLang="sw">Kiswahili <ArrowUpRight size={16} aria-hidden="true"/></a>
+          : <span aria-hidden="true">{number(index+1)} <i>/</i> {number(siblings.length)}</span>}
       </div>
       <div className="folio-hero">
         <div className="folio-intro">
@@ -130,7 +132,7 @@ export default function Detail({section,slug}:Params) {
             {local && slug==='websites' && <section lang="sw"><span aria-hidden="true">{number(notes.length+3)}</span><div>
               <h3>Nahitaji nini ili kupata makadirio ya gharama ya kutengeneza tovuti?</h3>
               <p>Tuambie biashara yako inafanya nini na ungependa wateja wafanye nini kwenye tovuti. Kwa mfano, mteja atatuma ujumbe kupitia WhatsApp, ataweka nafasi au atalipia bidhaa? Tuma pia picha, nembo na maelezo ya huduma ulizonazo. Unaweza kuwasiliana na timu ya KB Softwares ya Dar es Salaam kwa Kiswahili au Kiingereza.</p>
-              <a className="folio-textlink" href="/contact/">Eleza mradi wako<ArrowUpRight size={16} aria-hidden="true"/></a>
+              <a className="folio-textlink" href="/sw/huduma/tovuti/" hrefLang="sw">Soma zaidi kwa Kiswahili<ArrowUpRight size={16} aria-hidden="true"/></a>
             </div></section>}
           </div>
         </div>
@@ -139,6 +141,7 @@ export default function Detail({section,slug}:Params) {
       </div>
     </div>
     {project && <div className="folio-width studio-links">
+      {slug==='albastini' && <a href="/services/websites/">Web development in Dar es Salaam <ArrowUpRight size={16}/></a>}
       <a href="/work/">All case studies <ArrowUpRight size={16}/></a>
       {slug==='gemineye' && <a href="https://www.gemineye.app/">Visit Gemineye <ArrowUpRight size={16}/></a>}
     </div>}

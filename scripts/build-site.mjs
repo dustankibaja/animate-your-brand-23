@@ -11,6 +11,9 @@ if(!existsSync('node_modules/esbuild/package.json')){
 const {build,transform}=await import('esbuild')
 // Retain previously indexed service, article and portfolio URLs.
 await import('./build-archive.mjs')
+// Retire duplicate service pages after preserving the useful content and redirecting both paths.
+const aliases={'web-development':'websites','mobile-app-development':'mobile-apps'}
+for (const slug of Object.keys(aliases)) await rm('dist/services/'+slug,{recursive:true,force:true})
 import {origin,preview,publicOrigin} from './origin.mjs'
 import {cases} from '../flagship/cases.js'
 import {serviceDetails,localExamples} from '../flagship/studio.js'
@@ -27,7 +30,10 @@ const server='node_modules/.kb-render.mjs'
 await build({...opts,entryPoints:['flagship/render.tsx'],outfile:server,platform:'node',packages:'external'})
 const {render}=await import('../'+server)
 const about='Custom business systems, mobile apps, websites and brand design from Dar es Salaam, Tanzania. Explore our work and start a project with KB Softwares.'
+const webEN='/services/websites/'
+const webSW='/sw/huduma/tovuti/'
 const pages=[
+ [webSW,'Kutengeneza tovuti za biashara Dar es Salaam, Tanzania','KB Softwares inatengeneza tovuti na maduka ya mtandaoni kwa biashara za Dar es Salaam na maeneo mengine ya Tanzania. Omba makadirio ya bei kwa WhatsApp.'],
  ['/','KB Softwares | Software development in Dar es Salaam, Tanzania',about],
  ['/profile/','Company profile and project FAQs','KB Softwares services, project experience, delivery process and ownership.'],
  ['/contact/','Start a project','Send a project brief to KB Softwares or contact the studio directly.'],
@@ -55,12 +61,15 @@ for(const [route,name,description] of pages){
  const verification = route==='/' && !preview && origin===publicOrigin
    ? '<meta name="google-site-verification" content="yr-l8fluUCmfI96xLGvoJcLFpW-WYpxh9-hBYiLFCtc" />' : ''
  const shareType = /^\/(work|insights)\/[^/]+\/$/.test(route) ? 'article' : 'website'
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#050a10"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title>'+
+ const languages = (route===webEN||route===webSW)
+   ? [['en',webEN],['sw',webSW],['x-default',webEN]].map(([lang,path])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+path+'">').join('')
+   : ''
+ const html='<!doctype html><html lang="'+(route===webSW?'sw':'en')+'"><head><meta charset="utf-8"><meta name="theme-color" content="#050a10"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title>'+
   '<meta name="description" content="'+escape(description)+'"><meta name="robots" content="'+(preview||route==='/leads/'?'noindex, nofollow':'index, follow')+'">'+
   '<link rel="canonical" href="'+canonical+'"><link rel="icon" href="/favicon.svg"><meta property="og:site_name" content="KB Softwares"><meta property="og:type" content="'+shareType+'"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+origin+'/prism.webp">'+
   (route==='/'?'<link rel="preload" href="/prism.webp" as="image" fetchpriority="high"><link rel="preload" href="/editorial.woff2" as="font" type="font/woff2" crossorigin>':'')+
   '<link rel="preload" href="/Inter_400Regular.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="'+css+'">'+
-  verification+markup(route,title,description)+'</head><body><div id="root" data-route="'+route+'">'+render(route)+'</div><script type="module" src="'+js+'"></script></body></html>'
+  languages+verification+markup(route,title,description)+'</head><body><div id="root" data-route="'+route+'">'+render(route)+'</div><script type="module" src="'+js+'"></script></body></html>'
  await mkdir('dist'+route,{recursive:true})
  await writeFile('dist'+route+'index.html',html)
 }
@@ -71,7 +80,10 @@ for(const file of (await readdir('dist',{recursive:true})).filter(f=>f.endsWith(
  if(raw.includes('data-route='))continue
  const body=raw.match(/<main id="main">([\s\S]+?)<\/main>/)?.[1]
  if(!body)throw new Error('Missing main content in '+file)
- const content=body.replace(/<section class="wrap cta">[\s\S]*?<\/section>/g,'')
+ let content=body.replace(/<section class="wrap cta">[\s\S]*?<\/section>/g,'')
+ for(const [old,replacement] of Object.entries(aliases)){
+   content=content.replaceAll('/services/'+old+'/','/services/'+replacement+'/')
+ }
  const route='/'+file.replace(/index\.html$/,'')
  const decode=value=>value.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"')
  const name=decode(raw.match(/<title>(.*?)<\/title>/s)[1])

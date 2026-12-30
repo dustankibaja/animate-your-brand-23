@@ -26,17 +26,23 @@ const catalogs = {
 
 export function graphFor(route, title, description) {
   const [,section,slug] = route.split('/')
+  const sw=route==='/sw/huduma/tovuti/'
   const url=origin+route
   const label=collections[section]
   const name=catalogs[section]?.find(x=>x.slug===slug)
   const heading=name?.name||name?.title||title.split(/ [|·] KB Softwares/)[0]
   const page={'@type':types[section] || (label && !slug ? 'CollectionPage':'WebPage'),
-    '@id':url+'#webpage',url,name:title,description,inLanguage:'en',isPartOf:site,publisher:org}
+    '@id':url+'#webpage',url,name:title,description,inLanguage:sw?'sw':'en',isPartOf:site,publisher:org}
   const graph=[studio,website,page]
   const entity = value=>{
     page.mainEntity={'@id':url+'#main'}
     graph.push({...page.mainEntity,...value})
   }
+  if(sw){
+    page.translationOfWork={'@id':origin+'/services/websites/#webpage'}
+    entity({'@type':'Service',name:'Utengenezaji wa tovuti',serviceType:'Utengenezaji wa tovuti za biashara',url,description,provider:org,areaServed:markets,subjectOf:{'@id':origin+'/work/albastini/#main'}})
+  }
+  if(route==='/services/websites/')page.workTranslation={'@id':origin+'/sw/huduma/tovuti/#webpage'}
   if(route==='/' || types[section]) page.about=org
   if(label && !slug){
     entity({'@type':'ItemList',name:label,itemListElement:catalogs[section].map((item,i)=>({

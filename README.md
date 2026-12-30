@@ -25,3 +25,10 @@ Use Node.js 22 or 24. Install with `npm ci`, run `npm test` to build and validat
 The React pages in `flagship/` render to HTML before browser hydration. Project notes live in `flagship/cases.js`, studio identity and buyer questions in `flagship/studio.js`, and structured data in `scripts/discovery.mjs`. Keep source links public, label prototypes clearly and obtain permission before identifying private clients.
 
 Production uses https://www.kbsoftwares.site/. Set `SITE_PREVIEW=1` to build a non-indexable preview. Run `node scripts/check-public-site.mjs https://www.kbsoftwares.site` after deployment to check the sitemap, metadata, robots rules and page responses.
+
+
+## Website discovery
+
+The English [web development page](https://www.kbsoftwares.site/services/websites/) and [Kiswahili page](https://www.kbsoftwares.site/sw/huduma/tovuti/) have their own canonical addresses and reciprocal language links. Legacy service links redirect to the matching service page.
+
+To notify participating IndexNow engines after a meaningful update, add a standalone line such as `IndexNow: /services/websites/ /sw/huduma/tovuti/` to the main branch commit message. Only include paths that changed. The production check validates the public sitemap and verification file before submission. IndexNow acceptance confirms delivery only. Google Search Console tracks Google indexing separately.

@@ -7,6 +7,7 @@ import {cases} from './cases'
 import {moreServices} from './studio'
 import Home from './page'
 import Detail from './Detail'
+import SwahiliWeb from './SwahiliWeb'
 import Profile from './profile/page'
 import Leads from './Inbox'
 import {email,guides,services,projects,topics} from './content'
@@ -92,6 +93,7 @@ const collections={
 export default function App({path,archive}:{path:string,archive?:string}){
  // Archive content is built exclusively from the checked-in site/ pages.
  if(archive)return <Shell><div className="archive" dangerouslySetInnerHTML={{__html:archive}}/></Shell>
+ if(path==='/sw/huduma/tovuti/')return <SwahiliWeb/>
  if(path==='/')return <Home/>
  const [,section,slug]=path.split('/')
  if(section==='profile'||section==='about')return <Profile/>
@@ -105,7 +107,7 @@ export default function App({path,archive}:{path:string,archive?:string}){
  return <Shell><article className="kb-index"><div className="wrap">
   <div className="index-intro"><h1>Our <em>{title}.</em></h1><p>{intro}</p></div>
   <List/>
-  {section==='services' && <div className="studio-links">{moreServices.map(([slug,title])=>
+  {section==='services' && <div className="studio-links"><a href="/sw/huduma/tovuti/" lang="sw" hrefLang="sw">Tovuti za biashara <ArrowUpRight size={16}/></a>{moreServices.map(([slug,title])=>
     <a href={'/services/'+slug+'/'} key={slug}>{title} <ArrowUpRight size={16}/></a>
   )}</div>}
   {section==='insights' && <div className="studio-links">
