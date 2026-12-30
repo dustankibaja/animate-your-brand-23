@@ -42,7 +42,7 @@ export function Shell({children}:{children:ReactNode}){
  <div className="footmain"><div className="foottop"><div className="location"><Brand/><p>Dar es Salaam, Tanzania</p><a href="https://wa.me/255759340243" target="_blank" rel="noreferrer">+255 759 340 243 <ArrowUpRight size={14}/></a></div>
  <div className="footservices"><h3>Our services</h3><div>{services.map(s=><a key={s.slug} href={'/services/'+s.slug+'/'}>{s.title}</a>)}</div></div>
  <div><h3>Studio</h3>{links.map(([id,label])=><a key={id} href={'/'+id+'/'}>{label}</a>)}<a href="/profile/">Company profile</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></div>
- <div><h3>Connect</h3><a href="https://www.instagram.com/kbsoftwareshq/" target="_blank" rel="noreferrer">Instagram</a><button onClick={()=>set('film')}>Watch our film <Play size={12} fill="currentColor"/></button><Start style="footwrite">Write to us</Start></div></div>
+ <div><h3>Connect</h3><a href="https://www.instagram.com/kbsoftwares.hq/" target="_blank" rel="noreferrer">Instagram</a><button onClick={()=>set('film')}>Watch our film <Play size={12} fill="currentColor"/></button><Start style="footwrite">Write to us</Start></div></div>
  <div className="linebar bottom"><span>© {new Date().getFullYear()} KB Softwares</span><a href="#main">Back to top <ArrowUp size={15}/></a></div></div>
  </footer>
  <dialog ref={dialog} aria-label={panel==='film'?'KB Softwares brand film':'Start a project'} className={panel==='film'?'film':'formpanel'} onClose={()=>set(null)} onClick={e=>{if(e.target===dialog.current)close()}}>

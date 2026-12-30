@@ -4,7 +4,7 @@ export const profiles = [
   ['Clutch', 'https://clutch.co/profile/kb-softwares'],
   ['GoodFirms', 'https://www.goodfirms.co/company/kb-softwares'],
   ['The Manifest', 'https://themanifest.com/company/kb-softwares'],
-  ['Instagram', 'https://www.instagram.com/kbsoftwareshq/']
+  ['Instagram', 'https://www.instagram.com/kbsoftwares.hq/']
 ]
 
 export const questions = [
