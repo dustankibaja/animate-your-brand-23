@@ -3,7 +3,7 @@ import {Shell,Start} from './Shell'
 import {Demo,ProjectArt} from './Work'
 import {projects,services,guides,serviceCards,topics} from './content'
 
-import {serviceDetails} from './studio'
+import {serviceDetails,localExamples} from './studio'
 import {cases} from './cases'
 const examples:Record<string,string>={'mobile-apps':'garilink','online-shops':'ea-luxurious',systems:'payping',motion:'studio-film',websites:'hq-logistics',design:'nummo','custom-software':'learning-platform'}
 type Params = {section:string, slug:string}
@@ -81,6 +81,7 @@ export default function Detail({section,slug}:Params) {
   const split = title.lastIndexOf(' ')
   const notes = 'steps' in item ? item.steps : item.body
   const details = service && serviceDetails[slug]
+  const local = service && localExamples[slug]
   const example = service && cases.find(p=>p.slug===examples[slug])
   const related = projects.find(p=>p.slug===service?.work)
 
@@ -120,7 +121,16 @@ export default function Detail({section,slug}:Params) {
             </section>)}
             {details && <section><span aria-hidden="true">{number(notes.length+1)}</span><div>
               <h3>{details[2]}</h3><p>{details[3]}</p>
-              {example && <p><a href={'/work/'+example.slug+'/'}>Read the {example.name} case study</a></p>}
+              {example && example.slug!==local?.work && <a className="folio-textlink" href={'/work/'+example.slug+'/'}>Read the {example.name} case study<ArrowUpRight size={16} aria-hidden="true"/></a>}
+            </div></section>}
+            {local && <section><span aria-hidden="true">{number(notes.length+2)}</span><div>
+              <h3>{local.question}</h3><p>{local.answer}</p>
+              <a className="folio-textlink" href={'/work/'+local.work+'/'}>{local.label}<ArrowUpRight size={16} aria-hidden="true"/></a>
+            </div></section>}
+            {local && slug==='websites' && <section lang="sw"><span aria-hidden="true">{number(notes.length+3)}</span><div>
+              <h3>Nahitaji nini ili kupata makadirio ya gharama ya kutengeneza tovuti?</h3>
+              <p>Tuambie biashara yako inafanya nini na ungependa wateja wafanye nini kwenye tovuti. Kwa mfano, mteja atatuma ujumbe kupitia WhatsApp, ataweka nafasi au atalipia bidhaa? Tuma pia picha, nembo na maelezo ya huduma ulizonazo. Unaweza kuwasiliana na timu ya KB Softwares ya Dar es Salaam kwa Kiswahili au Kiingereza.</p>
+              <a className="folio-textlink" href="/contact/">Eleza mradi wako<ArrowUpRight size={16} aria-hidden="true"/></a>
             </div></section>}
           </div>
         </div>

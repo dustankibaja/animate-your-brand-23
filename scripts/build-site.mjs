@@ -13,7 +13,7 @@ const {build,transform}=await import('esbuild')
 await import('./build-archive.mjs')
 import {origin,preview,publicOrigin} from './origin.mjs'
 import {cases} from '../flagship/cases.js'
-import {serviceDetails} from '../flagship/studio.js'
+import {serviceDetails,localExamples} from '../flagship/studio.js'
 import {markup} from './discovery.mjs'
 await cp('media','dist',{recursive:true})
 const opts={bundle:true,jsx:'automatic',format:'esm',logLevel:'error',target:'es2020'}
@@ -43,7 +43,8 @@ for(const [section,items] of Object.entries({services,work:[...projects,...cases
  pages.push(['/'+section+'/',...sections[section]])
  for(const item of items){
   const detail=serviceDetails[item.slug]
-  const name=section==='work' ? item.name+' case study' : detail ? detail[0]+' in Tanzania' : item.title
+  const location=localExamples[item.slug]?'Dar es Salaam, Tanzania':'Tanzania'
+  const name=section==='work' ? item.name+' case study' : detail ? detail[0]+' in '+location : item.title
   pages.push(['/'+section+'/'+item.slug+'/',name,detail?.[1]||item.summary])
  }
 }

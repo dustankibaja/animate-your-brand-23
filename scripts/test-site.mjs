@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {services,projects,guides} from '../flagship/content.js'
 import {origin,preview,publicOrigin} from './origin.mjs'
 import {cases} from '../flagship/cases.js'
-import {profiles,serviceDetails} from '../flagship/studio.js'
+import {profiles,serviceDetails,localExamples} from '../flagship/studio.js'
 const xml=await readFile('dist/sitemap.xml','utf8')
 const robot=await readFile('dist/robots.txt','utf8')
 if(preview)assert(robot.includes('Disallow: /'))
@@ -56,6 +56,18 @@ for(const file of pages){
   const obj=await stat(target)
   assert((obj.isDirectory()?await stat(target+'/index.html'):obj).isFile(),file+' '+target)
  }
+}
+for(const [slug,example] of Object.entries(localExamples)){
+ const html=await readFile('dist/services/'+slug+'/index.html','utf8')
+ const route='/work/'+example.work+'/'
+ const nodes=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+ const service=nodes.find(n=>n['@type']==='Service')
+ assert.equal(service.subjectOf['@id'],origin+route+'#main')
+ assert(service.areaServed.some(area=>area.name==='Dar es Salaam'))
+ assert(html.includes('href="'+route+'"') && indexed.has(origin+route),slug)
+ assert(html.includes(example.question),slug)
+ assert(html.includes('in Dar es Salaam, Tanzania · KB Softwares</title>'),slug)
+ if(slug==='websites')assert(html.includes('lang="sw"'))
 }
 const home=await readFile('dist/index.html','utf8')
 for(const item of [...services,...projects,...guides])assert(home.includes('/'+item.slug+'/"'),item.slug)

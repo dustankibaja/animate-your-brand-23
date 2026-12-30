@@ -1,12 +1,12 @@
 import {email, projects, services, guides} from '../flagship/content.js'
-import {profiles, serviceDetails, moreServices} from '../flagship/studio.js'
+import {profiles, serviceDetails, moreServices, localExamples} from '../flagship/studio.js'
 import {cases} from '../flagship/cases.js'
 import {origin} from './origin.mjs'
 
 const org = {'@id': origin + '/#organization'}
 const site = {'@id': origin + '/#website'}
 const phone = '+255759340243'
-const markets = [{'@type':'Country',name:'Tanzania'},'Worldwide']
+const markets = [{'@type':'City',name:'Dar es Salaam'},{'@type':'Country',name:'Tanzania'},'Worldwide']
 const studio = {
   '@type':'Organization', ...org, name:'KB Softwares', url:origin+'/',
   description:'Software development and design studio in Dar es Salaam, Tanzania. We build websites, mobile apps, online shops and business systems, and produce branding, motion graphics and social media content.',
@@ -51,7 +51,9 @@ export function graphFor(route, title, description) {
     }))})
     if(section==='services'){
       const service=serviceDetails[slug]?.[0]||heading
-      entity({'@type':'Service',name:service,serviceType:service,url,description,provider:org,areaServed:markets})
+      const example=localExamples[slug]
+      const subjectOf=example ? {'@id':origin+'/work/'+example.work+'/#main'} : undefined
+      entity({'@type':'Service',name:service,serviceType:service,url,description,provider:org,areaServed:markets,subjectOf})
     }else{
       // The authored work is the article, not ownership of the product it describes.
       entity({'@type':'Article',name:heading,headline:heading,url,description,mainEntityOfPage:{'@id':page['@id']},
